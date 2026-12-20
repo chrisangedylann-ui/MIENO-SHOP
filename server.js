@@ -13,11 +13,12 @@ if (fs.existsSync(ENV_FILE)) {
   });
 }
 const DB_FILE = path.join(ROOT, "data", "store.sqlite");
-const SEED_FILE = path.join(ROOT, "data", "store.json");
+const SEED_FILE = path.join(ROOT, "initial-store.json");
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@mienmo.shop";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const sessions = new Map();
+fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
 const database = new DatabaseSync(DB_FILE);
 database.exec("CREATE TABLE IF NOT EXISTS shop_store (id INTEGER PRIMARY KEY CHECK (id = 1), payload TEXT NOT NULL, updated_at TEXT NOT NULL)");
 if (!database.prepare("SELECT id FROM shop_store WHERE id = 1").get()) {
