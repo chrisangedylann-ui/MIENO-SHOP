@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title> MIENMO SHOP — Commerce &amp; Innovation en Côte d'Ivoire</title>
+
+<link rel="stylesheet" href="assets/css/site.css"></head>
+<body class="motion-ready">
+
+<header id="hdr">
+  <div class="announcement">Livraison partout en Côte d'Ivoire · Paiement mobile money disponible · Collection premium</div>
+  <div class="top">
+    <a href="#" class="brand">
+      <div class="brand-mark" id="brandMark">BX</div>
+      <div class="brand-name">
+        <b>MIENMO SHOP</b>
+        <span>Commerce &amp; Innovation en Côte d'Ivoire</span>
+      </div>
+    </a>
+
+    <form class="search" onsubmit="event.preventDefault(); document.getElementById('catalogue').scrollIntoView();">
+      <input id="q" type="text" placeholder="Rechercher un pagne, une tenue, un accessoire…" oninput="onSearch(this.value)">
+      <button type="submit">Chercher</button>
+    </form>
+
+    <div class="actions">
+      <button class="nav-btn admin-btn" id="adminNavBtn" onclick="openAdmin('products')">⚙️ Gérer</button>
+      <button class="nav-btn" onclick="openAccount()"><span id="userLabel">Admin</span></button>
+      <button class="nav-btn" onclick="openFaq()">Aide</button>
+      <button class="cart-btn" onclick="openCart()">Panier <span class="badge" id="badge">0</span></button>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#catalogue">Boutique</a>
+    <a href="#flashBox">Nouveautés</a>
+    <a href="#saleBox">Collections</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero is-visible" id="accueil" data-motion="hero">
+    <div class="hero-copy">
+      <span class="hero-tag">🇨🇮 Côte d'Ivoire · Marketplace Locale</span>
+      <h1 id="heroTitle">Commerce &amp; Innovation en Côte d'Ivoire</h1>
+      <p id="heroSub">Découvrez nos pagnes wax hollandais, collections Radiance et offres flash livrées rapidement à Abidjan.</p>
+    </div>
+    <button class="hero-cta" onclick="document.getElementById('catalogue').scrollIntoView()">Découvrir la boutique →</button>
+    <div class="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <section class="trust-strip reveal is-visible" aria-label="Engagements MIEMMO SHOP">
+    <div class="trust-item"><span class="trust-icon">✦</span><div><strong>Qualité premium</strong><span>sélection soignée</span></div></div>
+    <div class="trust-item"><span class="trust-icon">◈</span><div><strong>Motifs d'exception</strong><span>inspirés du continent</span></div></div>
+    <div class="trust-item"><span class="trust-icon">◇</span><div><strong>Paiement sécurisé</strong><span>Mobile Money &amp; livraison</span></div></div>
+    <div class="trust-item"><span class="trust-icon">↗</span><div><strong>Livraison rapide</strong><span>partout en Côte d'Ivoire</span></div></div>
+  </section>
+
+  <section class="panel reveal is-visible" id="flashBox" style="display: block;">
+    <div class="panel-head">
+      <div>
+        <h2>⚡ Ventes Flash</h2>
+        <small>Offres à durée limitée</small>
+      </div>
+      <div class="countdown">
+        <span>Fin dans :</span>
+        <span class="cd-box" id="h">04</span>:
+        <span class="cd-box" id="m">49</span>:
+        <span class="cd-box" id="s">13</span>
+      </div>
+    </div>
+    <div class="grid" id="flashGrid">
+      <article class="card reveal is-visible" onclick="openDetail(1)" style="--reveal-delay: 135ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#EEF5F0">
+          <img src="images/radiance-vert-or.jpg" alt="Radiance vert et or - pagne hollandais" onerror="this.style.display='none'" style="--parallax-y: -8.00px; display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(1)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance vert et or - pagne hollandais</div>
+          <div class="meta">Stock : 8</div>
+          <div class="price">13 900 FCFA</div>
+          <div class="old-row"><span class="old">17 500 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal is-visible" onclick="openDetail(2)" style="--reveal-delay: 180ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#F9E8F1">
+          <img src="images/radiance-magenta-or.jpg" alt="Radiance magenta et or - pagne hollandais" onerror="this.style.display='none'" style="--parallax-y: -8.00px; display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(2)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance magenta et or - pagne hollandais</div>
+          <div class="meta">Stock : 6</div>
+          <div class="price">14 200 FCFA</div>
+          <div class="old-row"><span class="old">18 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal is-visible" onclick="openDetail(4)" style="--reveal-delay: 225ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#FFF8E1">
+          
+          <span>👑</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(4)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Pagne hollandais satin royal - doré</div>
+          <div class="meta">Stock : 7</div>
+          <div class="price">14 500 FCFA</div>
+          <div class="old-row"><span class="old">18 000 FCFA</span><span class="disc">-19%</span></div>
+        </div>
+      </article></div>
+  </section>
+
+  <section class="panel reveal" id="saleBox" style="display: block;">
+    <div class="panel-head">
+      <div>
+        <h2>Articles en vente</h2>
+        <small>Sélection du moment</small>
+      </div>
+    </div>
+    <div class="grid" id="saleGrid">
+      <article class="card reveal" onclick="openDetail(1)" style="--reveal-delay: 45ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#EEF5F0">
+          <img src="images/radiance-vert-or.jpg" alt="Radiance vert et or - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(1)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance vert et or - pagne hollandais</div>
+          <div class="meta">Stock : 8</div>
+          <div class="price">13 900 FCFA</div>
+          <div class="old-row"><span class="old">17 500 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(2)" style="--reveal-delay: 90ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#F9E8F1">
+          <img src="images/radiance-magenta-or.jpg" alt="Radiance magenta et or - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(2)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance magenta et or - pagne hollandais</div>
+          <div class="meta">Stock : 6</div>
+          <div class="price">14 200 FCFA</div>
+          <div class="old-row"><span class="old">18 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(3)" style="--reveal-delay: 135ms;">
+        <span class="tag">EN VENTE</span>
+        <div class="thumb" style="background:#FDECE6">
+          <img src="images/radiance-rouge-noir.jpg" alt="Radiance rouge et noir - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(3)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance rouge et noir - pagne hollandais</div>
+          <div class="meta">Stock : 9</div>
+          <div class="price">13 500 FCFA</div>
+          <div class="old-row"><span class="old">17 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article></div>
+  </section>
+
+  <section class="panel reveal" id="catalogue">
+    <div class="panel-head">
+      <div>
+        <h2>Catalogue</h2>
+        <small id="countText">8 article(s)</small>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-cat="all" onclick="setCat('all')">Tous</button>
+        <button class="chip" data-cat="classique" onclick="setCat('classique')">Classique</button>
+        <button class="chip" data-cat="satin" onclick="setCat('satin')">Satin royal</button>
+        <button class="chip" data-cat="super" onclick="setCat('super')">Grand super</button>
+        <button class="chip" data-cat="radiance" onclick="setCat('radiance')">Radiance</button>
+      </div>
+      <div class="filters">
+        <div class="budget">
+          <span>Max :</span>
+          <input type="range" min="3000" max="40000" step="500" value="40000" oninput="setBudget(this.value)">
+          <span id="budgetLbl">40 000 F</span>
+        </div>
+        <select class="sort" id="sortSel" onchange="renderCatalog()">
+          <option value="default">Pertinence</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="catGrid">
+      <article class="card reveal" onclick="openDetail(1)" style="--reveal-delay: 225ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#EEF5F0">
+          <img src="images/radiance-vert-or.jpg" alt="Radiance vert et or - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(1)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance vert et or - pagne hollandais</div>
+          <div class="meta">Stock : 8</div>
+          <div class="price">13 900 FCFA</div>
+          <div class="old-row"><span class="old">17 500 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(2)" style="--reveal-delay: 0ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#F9E8F1">
+          <img src="images/radiance-magenta-or.jpg" alt="Radiance magenta et or - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(2)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance magenta et or - pagne hollandais</div>
+          <div class="meta">Stock : 6</div>
+          <div class="price">14 200 FCFA</div>
+          <div class="old-row"><span class="old">18 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(3)" style="--reveal-delay: 45ms;">
+        <span class="tag">EN VENTE</span>
+        <div class="thumb" style="background:#FDECE6">
+          <img src="images/radiance-rouge-noir.jpg" alt="Radiance rouge et noir - pagne hollandais" onerror="this.style.display='none'" style="display: none;">
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(3)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Radiance rouge et noir - pagne hollandais</div>
+          <div class="meta">Stock : 9</div>
+          <div class="price">13 500 FCFA</div>
+          <div class="old-row"><span class="old">17 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(4)" style="--reveal-delay: 90ms;">
+        <span class="tag flash">⚡ FLASH</span>
+        <div class="thumb" style="background:#FFF8E1">
+          
+          <span>👑</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(4)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Pagne hollandais satin royal - doré</div>
+          <div class="meta">Stock : 7</div>
+          <div class="price">14 500 FCFA</div>
+          <div class="old-row"><span class="old">18 000 FCFA</span><span class="disc">-19%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(5)" style="--reveal-delay: 135ms;">
+        
+        <div class="thumb" style="background:#FBF5E2">
+          
+          <span>🧵</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(5)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Pagne hollandais classique 6 yards</div>
+          <div class="meta">Stock : 12</div>
+          <div class="price">9 500 FCFA</div>
+          <div class="old-row"><span class="old">12 000 FCFA</span><span class="disc">-21%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(6)" style="--reveal-delay: 180ms;">
+        
+        <div class="thumb" style="background:#F3F4F6">
+          
+          <span>👘</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(6)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Hollandais grand super - 6 yards</div>
+          <div class="meta">Stock : 10</div>
+          <div class="price">11 500 FCFA</div>
+          <div class="old-row"><span class="old">14 000 FCFA</span><span class="disc">-18%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(7)" style="--reveal-delay: 225ms;">
+        
+        <div class="thumb" style="background:#FFF4E6">
+          
+          <span>👜</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(7)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Sac à main doré élégant</div>
+          <div class="meta">Stock : 5</div>
+          <div class="price">9 800 FCFA</div>
+          <div class="old-row"><span class="old">13 500 FCFA</span><span class="disc">-27%</span></div>
+        </div>
+      </article>
+      <article class="card reveal" onclick="openDetail(8)" style="--reveal-delay: 0ms;">
+        
+        <div class="thumb" style="background:#FBF8EC">
+          
+          <span>⌚</span>
+          <button class="add" onclick="event.stopPropagation(); addCart(8)">+</button>
+        </div>
+        <div class="body">
+          <div class="title">Montre dorée bracelet métal</div>
+          <div class="meta">Stock : 4</div>
+          <div class="price">13 900 FCFA</div>
+          <div class="old-row"><span class="old">19 000 FCFA</span><span class="disc">-27%</span></div>
+        </div>
+      </article></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="foot-in">
+    <div>
+      <h4>MIENMO SHOP</h4>
+      <p>Commerce &amp; Innovation en Côte d'Ivoire</p>
+    </div>
+    <div>
+      <h4>Service client</h4>
+      <ul>
+        <li><a href="#" onclick="openFaq(); return false;">FAQ &amp; Paiement</a></li>
+        <li><a href="#" onclick="openFaq(); return false;">Livraison Abidjan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>WhatsApp : <span id="waLbl">+22500000000</span></li>
+        <li>Abidjan, Côte d'Ivoire</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="ov" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Mon panier</h3>
+    <button class="x-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"><p style="text-align:center;color:var(--muted);padding:30px 0">Panier vide</p></div>
+  <div class="drawer-foot">
+    <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px">
+      <span>Total</span><span id="cartTotal">0 FCFA</span>
+    </div>
+    <button class="primary-btn" onclick="openCheckout()">Valider la commande</button>
+    <button class="wa-btn" onclick="sendWhatsApp()">Commander sur WhatsApp</button>
+  </div>
+</aside>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+
+
+<script src="assets/js/app.js"></script></body></html>

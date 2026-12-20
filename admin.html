@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administration — MIENMO SHOP</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div id="loginView" class="login-view">
+    <form id="loginForm" class="login-card">
+      <div class="admin-mark">M</div><p class="eyebrow">MIENMO SHOP / CMS</p><h1>Administration</h1>
+      <p class="muted">Gérez votre boutique Black &amp; Gold.</p>
+      <label>Email<input name="email" type="email" required placeholder="admin@mienmo.shop"></label>
+      <label>Mot de passe<input name="password" type="password" required></label>
+      <button class="gold-btn" type="submit">Ouvrir la session</button><p id="loginError" class="error"></p>
+    </form>
+  </div>
+  <div id="appView" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="admin-mark small">M</span><div><strong>MIENMO</strong><small>ADMIN STUDIO</small></div></div>
+      <nav>
+        <button data-page="dashboard" class="active">◈ <span>Dashboard</span></button>
+        <button data-page="products">◇ <span>Produits</span></button>
+        <button data-page="orders">▣ <span>Commandes</span></button>
+        <button data-page="customers">♙ <span>Clients</span></button>
+        <button data-page="media">▧ <span>Médiathèque</span></button>
+        <button data-page="home">✦ <span>Page d'accueil</span></button>
+      </nav>
+      <div class="side-bottom"><a href="/" target="_blank">Voir la boutique ↗</a><button id="logoutBtn">Déconnexion</button></div>
+    </aside>
+    <main class="workspace">
+      <header class="admin-top"><div><p class="eyebrow">ESPACE ADMINISTRATEUR</p><h2 id="pageTitle">Vue d'ensemble</h2></div><div class="admin-user"><span id="adminEmail"></span><span class="online-dot"></span></div></header>
+      <div id="pageContent"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
